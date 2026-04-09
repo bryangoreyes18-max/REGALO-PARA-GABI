@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regalo Gaby</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Georgia;
+    background: black;
+    color: white;
+}
+
+/* Fondo */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("rosas.jpg") center/cover no-repeat;
+    filter: blur(6px) brightness(0.5);
+    z-index: -2;
+}
+
+/* Viñeta */
+.bg::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, black 90%);
+}
+
+/* Contenedor (safe area iPhone) */
+.container {
+    text-align: center;
+    padding: 20px;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Título */
+h1 {
+    color: #ff2a2a;
+    text-shadow: 0 0 15px red;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Imagen */
+img {
+    width: 85%;
+    max-width: 320px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid rgba(255,0,0,0.6);
+    box-shadow: 0 0 20px rgba(255,0,0,0.8);
+    transition: transform 0.4s ease, opacity 0.4s;
+}
+
+/* Carta */
+.carta {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 420px;
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 90px;
+
+    /* 🔥 CLAVE PARA CELULAR */
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Botón grande táctil */
+#btnControl {
+    margin-top: 15px;
+    padding: 16px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    background: rgba(255,0,0,0.9);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px red;
+    transition: all 0.2s;
+}
+
+#btnControl:active {
+    transform: scale(0.9);
+}
+
+/* Desktop mejora */
+@media (min-width: 768px) {
+    h1 { font-size: 32px; }
+    .carta { font-size: 18px; max-height: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+    <h1>Felices 17!! Gaby 🌹</h1>
+
+    <img id="foto" src="imagenes/leah.jpg">
+
+    <div class="carta" id="mensaje"></div>
+
+    <button id="btnControl" onclick="toggle()">⏸</button>
+</div>
+
+<script>
+let index = 0;
+let intervalo = null;
+let typingInterval = null;
+let pausado = false;
+
+let imagenes = [
+"imagenes/leah.jpg",
+"imagenes/ashley.jpg",
+"imagenes/yo.jpg",
+"imagenes/roca.jpg"
+];
+
+let mensajes = [
+"Leah: Gaby, no eres una persona más en mi vida, eres alguien que realmente deja huella. Puede que no siempre lo diga, pero valoro mucho todo lo que compartimos. Tienes algo especial que no todos tienen, y espero que nunca lo olvides. Felices 17 🎂",
+"Ashley: Hoy no es cualquier día, es la fecha en la que recordamos tu llegada y todo lo que significas para nosotros. Eres una persona única y valiosa. Nunca olvides lo importante que eres 🌸",
+"Yo: Gaby, eres de esas personas que hacen todo más bonito sin darse cuenta. Gracias por cada momento. Nunca cambies 💖",
+"UwU, jimin, jonkhook toto, notemetasconunaarmy, pd: geminis no me dejo poner a la roca, asi que cree una xd"
+];
+
+function escribirTexto(texto, elemento) {
+    if (typingInterval) clearInterval(typingInterval);
+
+    elemento.innerHTML = "";
+    let i = 0;
+
+    typingInterval = setInterval(() => {
+        if (i < texto.length) {
+            elemento.innerHTML += texto[i];
+            i++;
+        } else {
+            clearInterval(typingInterval);
+        }
+    }, 25);
+}
+
+function mostrar() {
+    let img = document.getElementById("foto");
+    let texto = document.getElementById("mensaje");
+
+    img.style.opacity = 0;
+
+    setTimeout(() => {
+        img.src = imagenes[index];
+        img.style.opacity = 1;
+
+        escribirTexto(mensajes[index], texto);
+    }, 300);
+}
+
+function siguiente() {
+    index = (index + 1) % imagenes.length;
+    mostrar();
+}
+
+function iniciar() {
+    intervalo = setInterval(siguiente, 5000);
+}
+
+function toggle() {
+    let btn = document.getElementById("btnControl");
+
+    if (pausado) {
+        iniciar();
+        btn.innerText = "⏸";
+    } else {
+        clearInterval(intervalo);
+        btn.innerText = "▶";
+    }
+
+    pausado = !pausado;
+}
+
+/* INICIO */
+mostrar();
+iniciar();
+</script>
+
+</body>
+</html>
